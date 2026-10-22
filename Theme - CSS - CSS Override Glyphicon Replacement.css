@@ -1,0 +1,14 @@
+.glyphicon-search:before {
+  font-family: 'FontAwesome';   /* Font Awesome 4.x family name */
+  content: "\f002";             /* fa-search (Bootstrap's is "\e003") */
+  font-weight: normal;
+  font-style: normal;
+}
+
+.fa-user-o:before{
+    font-family: 'FontAwesome';   
+    content: "\f65c";             
+    font-weight: normal;
+    font-style: normal;
+}
+
