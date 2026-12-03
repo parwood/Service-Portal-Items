@@ -1,0 +1,29 @@
+.my-delegates {
+  .help-text { margin-bottom: 15px; }
+  .empty-state { font-style: italic; color: $text-muted; margin: 0; }
+
+  .delegate-form {
+    h4 { margin-top: 0; margin-bottom: 15px; }
+    legend.control-label { font-size: inherit; font-weight: bold; border: 0; margin-bottom: 5px; }
+    .checkbox { margin-top: 4px; margin-bottom: 4px; }
+    .form-actions .btn + .btn { margin-left: 6px; }
+  }
+
+  .delegate-list { margin-bottom: 0; }
+  .delegate-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .delegate-info { min-width: 0; }
+  .delegate-name { font-weight: 600; .label { margin-left: 6px; font-weight: normal; } }
+  .delegate-actions { white-space: nowrap; .btn + .btn { margin-left: 4px; } }
+
+  .delegate-tags {
+    margin-top: 6px;
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 0 4px 4px 0;
+      font-size: 12px;
+      border-radius: 10px;
+      background: $gray-lighter;
+    }
+  }
+}

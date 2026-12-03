@@ -1,0 +1,116 @@
+<div class="panel panel-default my-delegates" ng-if="c.data.isOwnProfile">
+  <div class="panel-heading clearfix">
+    <h3 class="panel-title pull-left">{{::c.data.title}}</h3>
+    <button type="button" class="btn btn-primary btn-sm pull-right"
+            ng-click="c.openAdd()" ng-if="!c.showForm">
+      <i class="fa fa-plus" aria-hidden="true"></i> ${Add delegate}
+    </button>
+  </div>
+
+  <div class="panel-body">
+    <p class="text-muted help-text">
+      ${A delegate can act on your behalf during the dates you choose, for example while you're out of the office.}
+    </p>
+
+    <!-- Add / edit form -->
+    <form name="delegateForm" class="delegate-form" ng-if="c.showForm" ng-submit="c.save()" novalidate>
+      <h4>{{c.form.sys_id ? '${Edit delegate}' : '${Add delegate}'}}</h4>
+
+      <div class="form-group">
+        <label for="delegate-picker">${Delegate} <span class="text-danger" aria-hidden="true">*</span></label>
+        <sn-record-picker id="delegate-picker"
+                          field="c.delegateField"
+                          table="'sys_user'"
+                          default-query="'active=true^sys_id!=' + c.data.me"
+                          display-field="'name'"
+                          display-fields="'email'"
+                          search-fields="'name,email,user_name'"
+                          value-field="'sys_id'"
+                          page-size="20"
+                          ng-if="!c.form.sys_id">
+        </sn-record-picker>
+        <p class="form-control-static" ng-if="c.form.sys_id">{{c.delegateField.displayValue}}</p>
+      </div>
+
+      <div class="row">
+        <div class="form-group col-sm-6">
+          <label for="delegate-start">${Starts} <span class="text-danger" aria-hidden="true">*</span></label>
+          <input id="delegate-start" type="date" class="form-control"
+                 ng-model="c.form.start_date" required />
+        </div>
+        <div class="form-group col-sm-6">
+          <label for="delegate-end">${Ends}</label>
+          <input id="delegate-end" type="date" class="form-control"
+                 ng-model="c.form.end_date" />
+          <span class="help-block">${Leave blank for no end date.}</span>
+        </div>
+      </div>
+
+      <fieldset class="form-group">
+        <legend class="control-label">${What can they do?}</legend>
+        <div class="checkbox"><label>
+          <input type="checkbox" ng-model="c.form.approvals" /> <strong>${Approvals}</strong>
+          <span class="text-muted">&ndash; ${approve items on your behalf}</span>
+        </label></div>
+        <div class="checkbox"><label>
+          <input type="checkbox" ng-model="c.form.assignments" /> <strong>${Assignments}</strong>
+          <span class="text-muted">&ndash; ${view and work on tasks assigned to you}</span>
+        </label></div>
+        <div class="checkbox"><label>
+          <input type="checkbox" ng-model="c.form.notifications" /> <strong>${All notifications}</strong>
+          <span class="text-muted">&ndash; ${receive copies of your emails}</span>
+        </label></div>
+        <div class="checkbox"><label>
+          <input type="checkbox" ng-model="c.form.invitations" /> <strong>${Meeting invitations}</strong>
+          <span class="text-muted">&ndash; ${receive copies of your meeting invitations}</span>
+        </label></div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"
+                ng-disabled="c.saving || !c.delegateField.value || !c.form.start_date">
+          <i class="fa fa-spinner fa-spin" ng-if="c.saving" aria-hidden="true"></i> ${Save}
+        </button>
+        <button type="button" class="btn btn-default" ng-click="c.cancel()">${Cancel}</button>
+      </div>
+    </form>
+
+    <!-- Current delegates -->
+    <div ng-if="!c.showForm">
+      <p ng-if="!c.data.delegates.length" class="empty-state">${You have no delegates.}</p>
+
+      <ul class="list-group delegate-list" ng-if="c.data.delegates.length">
+        <li class="list-group-item" ng-repeat="d in c.data.delegates track by d.sys_id">
+          <div class="delegate-row">
+            <div class="delegate-info">
+              <div class="delegate-name">
+                {{d.delegate_name}}
+                <span class="label" ng-class="d.status == 'active' ? 'label-success' : 'label-info'">
+                  {{d.status == 'active' ? '${Active}' : '${Scheduled}'}}
+                </span>
+              </div>
+              <div class="text-muted small" ng-if="d.delegate_email">{{d.delegate_email}}</div>
+              <div class="small">
+                <i class="fa fa-calendar" aria-hidden="true"></i>
+                {{d.starts_display}} &ndash; {{d.ends_display}}
+              </div>
+              <div class="delegate-tags">
+                <span class="tag" ng-repeat="t in c.summary(d)">{{t}}</span>
+              </div>
+            </div>
+            <div class="delegate-actions">
+              <button type="button" class="btn btn-default btn-sm" ng-click="c.edit(d)"
+                      aria-label="${Edit} {{d.delegate_name}}">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" ng-click="c.remove(d)"
+                      aria-label="${Remove} {{d.delegate_name}}">
+                <i class="fa fa-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
